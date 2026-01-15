@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WHITE SCORPION 交換リスト（ヨリ/チュウ/ヒキ複数対応）</title>
+  <style>
+:root{--bg:#0b0b0c;--card:#141417;--muted:#a8a8ad;--text:#f2f2f3;--line:#24242a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+.container{max-width:980px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;background:rgba(11,11,12,.92);backdrop-filter: blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.logo{width:28px;height:28px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.logo span{font-weight:800;font-size:12px;letter-spacing:.08em}
+.brand h1{font-size:14px;margin:0;font-weight:700;letter-spacing:.02em}
+.brand .sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h2{font-size:16px;margin:0 0 8px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted)}
+.badge strong{color:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:#0f0f12;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;cursor:pointer;user-select:none}
+.btn:hover{border-color:#3a3a45}
+.btn.primary{background:#ffffff;color:#0b0b0c;border-color:#ffffff}
+.btn.small{padding:8px 10px;font-size:13px;border-radius:12px}
+.btn.danger{background:#1a0f12}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:10px}
+@media (max-width:560px){.kv{grid-template-columns:1fr}}
+label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#0f0f12;color:var(--text);border-radius:14px;padding:12px 12px;outline:none}
+textarea{min-height:120px;resize:vertical}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+footer{padding:20px 0;color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111114;border:1px solid var(--line);padding:10px 12px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.hidden{display:none}
+.search{display:flex;gap:10px;align-items:center}
+.list{display:flex;flex-direction:column;gap:10px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.pill strong{color:var(--text)}
+.cutgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.cutgrid{grid-template-columns:1fr}}
+.cutbox{border:1px solid var(--line);border-radius:14px;padding:10px;background:#0f0f12}
+.cutbox .t{font-size:12px;color:var(--muted);margin-bottom:6px}
+.cutbox input{padding:10px 12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><span>WS</span></div>
+    <div>
+      <h1><span id="groupName">WHITE SCORPION</span> 交換リスト（ヨリ/チュウ/ヒキ複数対応）</h1>
+      <div class="sub">同一衣装で「ヨリ/チュウ/ヒキ」を複数枚入力 → まとめてコピペ</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- INDEX -->
+  <div id="pageIndex">
+    <div class="card">
+      <h2>使い方</h2>
+      <div class="notice">
+        1) 一覧で「まとめに追加」→ 2) 「まとめて作成」へ → 3) ヨリ/チュウ/ヒキの枚数を入力 → まとめをコピー。<br/>
+        例：譲：【お披露目衣装】　ACE　ヨリ2枚　チュウ3枚　ヒキ2枚
+      </div>
+      <div class="hr"></div>
+      <div class="row">
+        <a class="btn primary" href="#bulk">まとめて作成へ</a>
+        <a class="btn" href="#item=ws-生写真-お披露目衣装">単体ページ例</a>
+      </div>
+    </div>
+
+    <div id="cards" style="margin-top:12px; display:flex; flex-direction:column; gap:12px;"></div>
+
+    <footer>© <span id="year"></span> fan-made prototype. Not official.</footer>
+  </div>
+
+  <!-- ITEM -->
+  <div id="pageItem" class="hidden">
+    <section class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <h2 id="itemTitle">アイテム名</h2>
+          <div class="notice" id="crumb">カテゴリ：</div>
+        </div>
+        <div class="row">
+          <a class="btn small" href="#">← 一覧へ</a>
+          <a class="btn small primary" href="#bulk">まとめへ</a>
+        </div>
+      </div>
+      <div class="badges" style="margin-top:10px;">
+        <div class="badge">求 <strong id="countWant">0</strong></div>
+        <div class="badge">譲 <strong id="countGive">0</strong></div>
+      </div>
+      <div class="hr"></div>
+      <div class="notice">このページの入力内容を「まとめ」に追加できます。</div>
+    </section>
+
+    <section class="card" style="margin-top:12px;">
+      <h2>単体トレード文（コピー）</h2>
+      <div class="kv" style="margin-top:10px;">
+        <div>
+          <label>譲 / 求</label>
+          <select id="giveWant"></select>
+        </div>
+        <div>
+          <label>メンバー（必須）</label>
+          <select id="member"></select>
+        </div>
+        <div>
+          <label>番号/種類（任意）</label>
+          <input id="kind" placeholder="例：3番 / サイン入り など" />
+        </div>
+      </div>
+
+      <div id="photoCutsWrap" style="margin-top:10px;">
+        <label>ヨリ/チュウ/ヒキ（枚数）</label>
+        <div class="cutgrid" style="margin-top:8px;">
+          <div class="cutbox">
+            <div class="t">ヨリ</div>
+            <input id="yoriQty" type="number" min="0" value="0" />
+          </div>
+          <div class="cutbox">
+            <div class="t">チュウ</div>
+            <input id="chuQty" type="number" min="0" value="0" />
+          </div>
+          <div class="cutbox">
+            <div class="t">ヒキ</div>
+            <input id="hikiQty" type="number" min="0" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div id="insertQtyWrap" class="hidden" style="margin-top:10px;">
+        <label>枚数（封入生写真）</label>
+        <input id="qty" type="number" min="1" value="1" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>生成されたテキスト</label>
+        <textarea id="tradeText"></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn primary" id="copyBtn" type="button">コピーする</button>
+          <button class="btn" id="addBulkBtn" type="button">まとめに追加</button>
+        </div>
+        <div class="notice" style="margin-top:8px;">※通常生写真は、ヨリ/チュウ/ヒキのどれかを1枚以上にしてね。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BULK -->
+  <div id="pageBulk" class="hidden">
+    <section class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <h2>まとめて作成</h2>
+          <div class="notice"><span id="bulkGroup">WHITE SCORPION</span> / 追加済み：<strong id="bulkCount">0</strong>件（有効：<strong id="bulkValid">0/0</strong>）</div>
+        </div>
+        <div class="row">
+          <a class="btn small" href="#">← 一覧へ</a>
+          <button class="btn small danger" id="clearBulkBtn" type="button">全削除</button>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div class="row">
+        <button class="btn primary" id="copyBulkBtn" type="button">まとめをコピー</button>
+      </div>
+      <div style="margin-top:12px;">
+        <label>まとめテキスト</label>
+        <textarea id="bulkText"></textarea>
+        <div class="notice" style="margin-top:8px;">
+          例：<br/>
+          譲：【お披露目衣装】　ACE　ヨリ2枚　チュウ3枚　ヒキ2枚<br/>
+          求：【Tシャツワンピ】　ACE　ヒキ1枚
+        </div>
+      </div>
+    </section>
+
+    <div id="bulkList" class="list" style="margin-top:12px;"></div>
+  </div>
+</main>
+
+<div class="toast">コピーしました</div>
+
+<script>
+window.__WS_DATA__ = {
+  "group": "WHITE SCORPION",
+  "categories": [
+    {
+      "id": "photo",
+      "name": "生写真（セット一覧）",
+      "items": [
+        {
+          "id": "ws-生写真-お披露目衣装",
+          "name": "生写真【お披露目衣装】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-クリスマス私服",
+          "name": "生写真【クリスマス私服】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-冬私服",
+          "name": "生写真【冬私服】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-ストリ-トコ-デ",
+          "name": "生写真【ストリートコーデ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-ツイ-ド",
+          "name": "生写真【ツイード】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-制服",
+          "name": "生写真【制服】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-tシャツワンピ",
+          "name": "生写真【Tシャツワンピ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-浴衣",
+          "name": "生写真【浴衣】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-白ワンピ",
+          "name": "生写真【白ワンピ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-夏私服",
+          "name": "生写真【夏私服】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-デニム",
+          "name": "生写真【デニム】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-ハロウィン",
+          "name": "生写真【ハロウィン】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-チェックコ-デ",
+          "name": "生写真【チェックコーデ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-クリスマスコ-デ",
+          "name": "生写真【クリスマスコーデ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-冬ニット",
+          "name": "生写真【冬ニット】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-巫女",
+          "name": "生写真【巫女】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-ストライプ",
+          "name": "生写真【ストライプ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-オレンジ",
+          "name": "生写真【オレンジ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-パジャマ",
+          "name": "生写真【パジャマ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-ゴルフ",
+          "name": "生写真【ゴルフ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-シア",
+          "name": "生写真【シアー】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-リゾ-トコ-デ",
+          "name": "生写真【リゾートコーデ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-7th衣装",
+          "name": "生写真【7th衣装】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-放課後制服",
+          "name": "生写真【放課後制服】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-白衣",
+          "name": "生写真【白衣】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-パンク",
+          "name": "生写真【パンク】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-白サンタ",
+          "name": "生写真【白サンタ】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-純白衣装",
+          "name": "生写真【純白衣装】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-生写真-巫女2026",
+          "name": "生写真【巫女2026】",
+          "type": "photo",
+          "note": "各メンバー：ヨリ/チュウ/ヒキを複数選択OK"
+        },
+        {
+          "id": "ws-封入生写真-caution",
+          "name": "封入生写真【Caution】",
+          "type": "insert",
+          "note": "メンバー名のみ"
+        },
+        {
+          "id": "ws-封入生写真-corner-of-my-heart",
+          "name": "封入生写真【Corner of my heart】",
+          "type": "insert",
+          "note": "メンバー名のみ"
+        }
+      ]
+    }
+  ],
+  "members": [
+    "ACE",
+    "ACO",
+    "ALLY",
+    "AOI",
+    "CHOCO",
+    "COCO",
+    "HANNA",
+    "MOMO",
+    "NATSU",
+    "NAVI",
+    "NICO"
+  ],
+  "counts": {
+    "ws-生写真-お披露目衣装": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-クリスマス私服": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-冬私服": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-ストリ-トコ-デ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-ツイ-ド": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-制服": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-tシャツワンピ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-浴衣": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-白ワンピ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-夏私服": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-デニム": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-ハロウィン": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-チェックコ-デ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-クリスマスコ-デ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-冬ニット": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-巫女": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-ストライプ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-オレンジ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-パジャマ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-ゴルフ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-シア": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-リゾ-トコ-デ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-7th衣装": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-放課後制服": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-白衣": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-パンク": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-白サンタ": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-純白衣装": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-生写真-巫女2026": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-封入生写真-caution": {
+      "want": 0,
+      "give": 0
+    },
+    "ws-封入生写真-corner-of-my-heart": {
+      "want": 0,
+      "give": 0
+    }
+  },
+  "links": {
+    "ws-生写真-お披露目衣装": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-クリスマス私服": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-冬私服": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-ストリ-トコ-デ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-ツイ-ド": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-制服": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-tシャツワンピ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-浴衣": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-白ワンピ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-夏私服": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-デニム": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-ハロウィン": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-チェックコ-デ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-クリスマスコ-デ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-冬ニット": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-巫女": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-ストライプ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-オレンジ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-パジャマ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-ゴルフ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-シア": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-リゾ-トコ-デ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-7th衣装": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-放課後制服": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-白衣": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-パンク": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-白サンタ": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-純白衣装": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-生写真-巫女2026": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-封入生写真-caution": {
+      "form": "",
+      "sheet": ""
+    },
+    "ws-封入生写真-corner-of-my-heart": {
+      "form": "",
+      "sheet": ""
+    }
+  },
+  "cuts": [
+    "ヨリ",
+    "チュウ",
+    "ヒキ"
+  ]
+};
+</script>
+<script>
+const DATA = window.__WS_DATA__;
+const $ = (s)=>document.querySelector(s);
+const el = (tag, cls)=>{const x=document.createElement(tag); if(cls) x.className=cls; return x;};
+
+function toast(msg){
+  const t = $('.toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1400);
+}
+function escapeHtml(str){
+  return (str||'').replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+function findItem(id){
+  for(const cat of DATA.categories){
+    const item = cat.items.find(i=>i.id===id);
+    if(item) return {cat,item};
+  }
+  return null;
+}
+function itemLabel(entry){
+  const full = findItem(entry.itemId)?.item?.name || entry.itemId;
+  const bracket = (full.match(/【(.+?)】/)?.[1]) || full;
+  return `【${bracket}】`;
+}
+function buildPhotoCutParts(cutsQty){
+  // cutsQty: {ヨリ:2, チュウ:3, ヒキ:0}
+  const parts = [];
+  for(const c of DATA.cuts){
+    const n = Number(cutsQty?.[c] || 0);
+    if(n>0) parts.push(`${c}${n}枚`);
+  }
+  return parts;
+}
+function buildLine(entry){
+  const head = itemLabel(entry);
+  const m = entry.member || '';
+  if(!m) return '';
+  const kind = (entry.kind||'').trim();
+  if(entry.type === 'photo'){
+    const cutParts = buildPhotoCutParts(entry.cutsQty);
+    if(cutParts.length===0) return '';
+    const mid = [head, m].join('　');
+    const tail = cutParts.join('　');
+    const extra = kind ? `　${kind}` : '';
+    return `${entry.giveWant}：${mid}　${tail}${extra}`;
+  }else{
+    const qty = Number(entry.qty||1);
+    const parts = [head, m, kind].filter(Boolean).join('　');
+    return `${entry.giveWant}：${parts}　${qty}枚`;
+  }
+}
+function buildBulkText(entries){
+  const give = entries.filter(e=>e.giveWant==='譲').map(buildLine).filter(Boolean);
+  const want = entries.filter(e=>e.giveWant==='求').map(buildLine).filter(Boolean);
+  const lines = [];
+  if(give.length) lines.push(...give);
+  if(want.length) lines.push(...want);
+  return lines.join('\n');
+}
+function fillSelectOptions(select, opts, placeholder){
+  select.innerHTML = '';
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = placeholder;
+  select.appendChild(ph);
+  for(const o of opts){
+    const opt = document.createElement('option');
+    opt.value = o.value ?? o;
+    opt.textContent = o.label ?? o;
+    select.appendChild(opt);
+  }
+}
+
+function renderIndex(){
+  $('#groupName').textContent = DATA.group;
+  $('#year').textContent = new Date().getFullYear();
+  const host = $('#cards'); host.innerHTML = '';
+
+  for(const cat of DATA.categories){
+    const section = el('section','card');
+    section.innerHTML = `
+      <div class="row" style="justify-content:space-between; align-items:flex-start;">
+        <div style="flex:1">
+          <h2>${escapeHtml(cat.name)}</h2>
+          <div class="notice">一覧で「まとめに追加」→「まとめて作成」で一括コピー。通常生写真はヨリ/チュウ/ヒキを複数入力できます。</div>
+        </div>
+        <a class="btn small" href="#${escapeHtml(cat.id)}">#${escapeHtml(cat.id)}</a>
+      </div>
+      <div class="hr"></div>
+      <div class="search">
+        <input id="q" placeholder="アイテム検索（例：巫女 / クリスマス / 封入）" />
+        <button class="btn small" id="clearBtn" type="button">クリア</button>
+        <a class="btn small primary" href="#bulk">まとめて作成</a>
+      </div>
+      <div style="height:10px"></div>
+      <div class="grid" id="grid-${escapeHtml(cat.id)}"></div>
+    `;
+    host.appendChild(section);
+
+    const grid = section.querySelector(`#grid-${CSS.escape(cat.id)}`);
+    const input = section.querySelector('#q');
+    const clearBtn = section.querySelector('#clearBtn');
+
+    const renderGrid = (query)=>{
+      grid.innerHTML = '';
+      const q = (query||'').trim().toLowerCase();
+      const filtered = cat.items.filter(it=> !q || it.name.toLowerCase().includes(q));
+      for(const item of filtered){
+        const c = DATA.counts[item.id] || {want:0,give:0};
+        const card = el('a','card');
+        card.href = `#item=${encodeURIComponent(item.id)}`;
+        card.style.textDecoration = 'none';
+        card.innerHTML = `
+          <h2 style="margin-bottom:10px">${escapeHtml(item.name)}</h2>
+          <div class="badges">
+            <div class="badge">求 <strong>${c.want}</strong></div>
+            <div class="badge">譲 <strong>${c.give}</strong></div>
+            <div class="badge">${item.type === 'insert' ? '<strong>封入</strong>' : '<strong>通常</strong>'}</div>
+          </div>
+          <div style="margin-top:10px" class="notice">${escapeHtml(item.note ?? '')}</div>
+          <div style="margin-top:12px" class="row">
+            <span class="btn small">単体ページ</span>
+            <span class="btn small" data-add="${escapeHtml(item.id)}">まとめに追加</span>
+          </div>
+        `;
+        grid.appendChild(card);
+        card.querySelector('[data-add]')?.addEventListener('click', (ev)=>{
+          ev.preventDefault(); ev.stopPropagation();
+          addToBulk(item.id);
+          toast('まとめに追加しました');
+        });
+      }
+      if(filtered.length === 0){
+        const empty = el('div','card');
+        empty.innerHTML = `<h2>見つかりませんでした</h2><div class="notice">検索ワードを変えてみてね。</div>`;
+        grid.appendChild(empty);
+      }
+    };
+
+    input.addEventListener('input', ()=>renderGrid(input.value));
+    clearBtn.addEventListener('click', ()=>{input.value=''; renderGrid('');});
+    renderGrid('');
+  }
+}
+
+/** Single item page **/
+function renderItem(itemId){
+  const found = findItem(itemId);
+  if(!found){ $('#itemTitle').textContent = 'アイテムが見つかりません'; return; }
+  const {cat,item} = found;
+  const c = DATA.counts[item.id] || {want:0,give:0};
+
+  $('#itemTitle').textContent = item.name;
+  $('#crumb').textContent = `カテゴリ：${cat.name}`;
+  $('#countWant').textContent = c.want;
+  $('#countGive').textContent = c.give;
+
+  const giveWant = $('#giveWant');
+  giveWant.innerHTML = `<option value="">譲/求を選択</option><option value="譲">譲</option><option value="求">求</option>`;
+
+  const member = $('#member');
+  member.innerHTML = `<option value="">メンバー（必須）</option>` + DATA.members.map(m=>`<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+
+  const photoWrap = $('#photoCutsWrap');
+  const insertWrap = $('#insertQtyWrap');
+
+  if(item.type === 'photo'){
+    photoWrap.classList.remove('hidden');
+    insertWrap.classList.add('hidden');
+    // inputs exist: yoriQty, chuQty, hikiQty
+  }else{
+    photoWrap.classList.add('hidden');
+    insertWrap.classList.remove('hidden');
+  }
+
+  const update = ()=>{
+    const entry = {
+      itemId,
+      type: item.type,
+      giveWant: giveWant.value || '譲/求',
+      member: member.value || '',
+      kind: $('#kind').value.trim(),
+    };
+    if(item.type === 'photo'){
+      entry.cutsQty = {
+        'ヨリ': Number($('#yoriQty').value||0),
+        'チュウ': Number($('#chuQty').value||0),
+        'ヒキ': Number($('#hikiQty').value||0),
+      };
+    }else{
+      entry.qty = Number($('#qty').value||1);
+    }
+    $('#tradeText').value = buildBulkText([entry]);
+  };
+
+  ['giveWant','member','kind','yoriQty','chuQty','hikiQty','qty'].forEach(id=>{
+    const e = document.getElementById(id);
+    if(!e) return;
+    e.addEventListener('input', update);
+    e.addEventListener('change', update);
+  });
+  update();
+
+  $('#copyBtn').onclick = async ()=>{
+    if(!member.value){
+      toast('メンバーを選んでね');
+      member.focus();
+      return;
+    }
+    if(item.type==='photo'){
+      const any = (Number($('#yoriQty').value||0)+Number($('#chuQty').value||0)+Number($('#hikiQty').value||0))>0;
+      if(!any){ toast('ヨリ/チュウ/ヒキの枚数を入れてね'); return; }
+    }
+    try{
+      await navigator.clipboard.writeText($('#tradeText').value);
+      toast('コピーしました');
+    }catch(e){
+      $('#tradeText').select(); document.execCommand('copy'); toast('コピーしました');
+    }
+  };
+
+  $('#addBulkBtn').onclick = ()=>{
+    if(!giveWant.value){ toast('譲/求を選んでね'); giveWant.focus(); return; }
+    if(!member.value){ toast('メンバーを選んでね'); member.focus(); return; }
+    const entry = {
+      itemId,
+      type: item.type,
+      giveWant: giveWant.value,
+      member: member.value,
+      kind: $('#kind').value.trim(),
+    };
+    if(item.type==='photo'){
+      const cutsQty = {
+        'ヨリ': Number($('#yoriQty').value||0),
+        'チュウ': Number($('#chuQty').value||0),
+        'ヒキ': Number($('#hikiQty').value||0),
+      };
+      const any = Object.values(cutsQty).some(v=>Number(v)>0);
+      if(!any){ toast('ヨリ/チュウ/ヒキの枚数を入れてね'); return; }
+      entry.cutsQty = cutsQty;
+    }else{
+      entry.qty = Number($('#qty').value||1);
+    }
+    addToBulkEntry(entry);
+    toast('まとめに追加しました');
+  };
+}
+
+/** Bulk (basket) **/
+function readBulk(){
+  try{ return JSON.parse(localStorage.getItem('ws_bulk')||'[]'); }catch{ return []; }
+}
+function writeBulk(entries){ localStorage.setItem('ws_bulk', JSON.stringify(entries)); }
+
+function addToBulk(itemId){
+  const it = findItem(itemId)?.item;
+  const e = { itemId, type: it?.type || 'photo', giveWant:'譲', member:'', kind:'' };
+  if(e.type==='photo'){
+    e.cutsQty = {'ヨリ':0,'チュウ':0,'ヒキ':0};
+  }else{
+    e.qty = 1;
+  }
+  addToBulkEntry(e);
+}
+function addToBulkEntry(entry){
+  const cur = readBulk();
+  cur.push(entry);
+  writeBulk(cur);
+  if(location.hash === '#bulk') renderBulk();
+}
+function removeBulk(idx){
+  const cur = readBulk();
+  cur.splice(idx,1);
+  writeBulk(cur);
+  renderBulk();
+}
+function clearBulk(){
+  writeBulk([]);
+  renderBulk();
+}
+
+function renderBulk(){
+  $('#bulkGroup').textContent = DATA.group;
+  const entries = readBulk();
+  $('#bulkCount').textContent = String(entries.length);
+  const list = $('#bulkList'); list.innerHTML = '';
+
+  if(entries.length === 0){
+    const empty = el('div','card');
+    empty.innerHTML = `<h2>まだ何も追加されていません</h2>
+      <div class="notice">一覧の「まとめに追加」ボタン、または単体ページの「まとめに追加」で増やせます。</div>
+      <div class="hr"></div>
+      <a class="btn primary" href="#">一覧へ戻る</a>`;
+    list.appendChild(empty);
+  }else{
+    entries.forEach((e, idx)=>{
+      const it = findItem(e.itemId)?.item;
+      const row = el('div','card');
+
+      const pillCuts = ()=>{
+        if(e.type!=='photo') return '';
+        const parts = buildPhotoCutParts(e.cutsQty);
+        return parts.length ? `<span class="pill">内訳 <strong>${escapeHtml(parts.join(' '))}</strong></span>` : `<span class="pill">内訳 <strong>未入力</strong></span>`;
+      };
+
+      row.innerHTML = `
+        <div class="row" style="justify-content:space-between; align-items:flex-start;">
+          <div style="flex:1">
+            <h2 style="margin-bottom:8px">${escapeHtml(it?.name || e.itemId)}</h2>
+            <div class="row" style="gap:8px">
+              <span class="pill">${escapeHtml(e.giveWant||'譲')} </span>
+              <span class="pill">メンバー <strong>${escapeHtml(e.member || '未選択')}</strong></span>
+              ${pillCuts()}
+              ${e.type==='insert' ? `<span class="pill">枚数 <strong>${escapeHtml(String(e.qty||1))}</strong></span>` : ''}
+            </div>
+            ${e.kind ? `<div class="notice" style="margin-top:8px">番号/種類：${escapeHtml(e.kind)}</div>` : ''}
+          </div>
+          <button class="btn small danger" data-del="${idx}" type="button">削除</button>
+        </div>
+
+        <div class="hr"></div>
+        <div class="kv">
+          <div>
+            <label>譲/求</label>
+            <select data-f="giveWant" data-i="${idx}"></select>
+          </div>
+          <div>
+            <label>メンバー</label>
+            <select data-f="member" data-i="${idx}"></select>
+          </div>
+          <div>
+            <label>番号/種類（任意）</label>
+            <input data-f="kind" data-i="${idx}" value="${escapeHtml(e.kind||'')}" placeholder="例：3番 / サイン入り など" />
+          </div>
+        </div>
+
+        <div class="${e.type==='photo' ? '' : 'hidden'}" style="margin-top:10px;">
+          <label>ヨリ/チュウ/ヒキ（枚数を0以上で入力）</label>
+          <div class="cutgrid" style="margin-top:8px;">
+            <div class="cutbox">
+              <div class="t">ヨリ</div>
+              <input data-f="yori" data-i="${idx}" type="number" min="0" value="${Number(e.cutsQty?.['ヨリ']||0)}" />
+            </div>
+            <div class="cutbox">
+              <div class="t">チュウ</div>
+              <input data-f="chu" data-i="${idx}" type="number" min="0" value="${Number(e.cutsQty?.['チュウ']||0)}" />
+            </div>
+            <div class="cutbox">
+              <div class="t">ヒキ</div>
+              <input data-f="hiki" data-i="${idx}" type="number" min="0" value="${Number(e.cutsQty?.['ヒキ']||0)}" />
+            </div>
+          </div>
+        </div>
+
+        <div class="${e.type==='insert' ? '' : 'hidden'}" style="margin-top:10px;">
+          <label>枚数（封入生写真）</label>
+          <input data-f="qty" data-i="${idx}" type="number" min="1" value="${Number(e.qty||1)}" />
+        </div>
+      `;
+      list.appendChild(row);
+
+      row.querySelector('[data-del]')?.addEventListener('click', ()=>removeBulk(idx));
+
+      const selGive = row.querySelector('select[data-f="giveWant"]');
+      fillSelectOptions(selGive, [{value:'譲',label:'譲'},{value:'求',label:'求'}], '選択');
+      selGive.value = e.giveWant || '譲';
+
+      const selMem = row.querySelector('select[data-f="member"]');
+      fillSelectOptions(selMem, DATA.members, 'メンバーを選択');
+      selMem.value = e.member || '';
+
+      // Handlers
+      selGive.addEventListener('change', ()=>{
+        const cur = readBulk();
+        cur[idx].giveWant = selGive.value;
+        writeBulk(cur); updateBulkText(); renderBulk();
+      });
+      selMem.addEventListener('change', ()=>{
+        const cur = readBulk();
+        cur[idx].member = selMem.value;
+        writeBulk(cur); updateBulkText(); renderBulk();
+      });
+
+      row.querySelector('input[data-f="kind"]')?.addEventListener('input', (ev)=>{
+        const cur = readBulk();
+        cur[idx].kind = ev.target.value;
+        writeBulk(cur); updateBulkText();
+      });
+
+      // Cut qty inputs
+      row.querySelectorAll('input[data-f="yori"], input[data-f="chu"], input[data-f="hiki"]').forEach(inp=>{
+        inp.addEventListener('input', ()=>{
+          const cur = readBulk();
+          cur[idx].cutsQty = cur[idx].cutsQty || {'ヨリ':0,'チュウ':0,'ヒキ':0};
+          const f = inp.getAttribute('data-f');
+          const val = Number(inp.value||0);
+          if(f==='yori') cur[idx].cutsQty['ヨリ']=val;
+          if(f==='chu') cur[idx].cutsQty['チュウ']=val;
+          if(f==='hiki') cur[idx].cutsQty['ヒキ']=val;
+          writeBulk(cur); updateBulkText();
+        });
+      });
+
+      row.querySelector('input[data-f="qty"]')?.addEventListener('input', (ev)=>{
+        const cur = readBulk();
+        cur[idx].qty = Number(ev.target.value||1);
+        writeBulk(cur); updateBulkText();
+      });
+    });
+  }
+
+  updateBulkText();
+  $('#copyBulkBtn').onclick = copyBulkText;
+  $('#clearBulkBtn').onclick = ()=>{ if(confirm('まとめを全削除しますか？')) clearBulk(); };
+}
+
+function validEntry(e){
+  if(!e.giveWant || !e.member) return false;
+  if(e.type==='photo'){
+    const cuts = e.cutsQty || {};
+    return Object.values(cuts).some(v=>Number(v)>0);
+  }
+  return Number(e.qty||1) > 0;
+}
+
+function updateBulkText(){
+  const entries = readBulk();
+  const valid = entries.filter(validEntry);
+  $('#bulkValid').textContent = `${valid.length}/${entries.length}`;
+  const txt = buildBulkText(valid);
+  $('#bulkText').value = txt || '（譲/求・メンバー・枚数を入れるとここに出ます）';
+}
+
+async function copyBulkText(){
+  const entries = readBulk();
+  const valid = entries.filter(validEntry);
+  if(valid.length === 0){
+    toast('まずメンバーと枚数を入れてね');
+    return;
+  }
+  const txt = buildBulkText(valid);
+  try{
+    await navigator.clipboard.writeText(txt);
+    toast('まとめをコピーしました');
+  }catch(e){
+    $('#bulkText').select(); document.execCommand('copy');
+    toast('まとめをコピーしました');
+  }
+}
+
+function route(){
+  const hash = location.hash || '';
+  const isItem = hash.startsWith('#item=');
+  const isBulk = hash === '#bulk';
+
+  $('#pageIndex').classList.toggle('hidden', isItem || isBulk);
+  $('#pageItem').classList.toggle('hidden', !isItem);
+  $('#pageBulk').classList.toggle('hidden', !isBulk);
+
+  if(isItem){
+    const id = decodeURIComponent(hash.slice(6));
+    renderItem(id);
+    window.scrollTo(0,0);
+  }else if(isBulk){
+    renderBulk();
+    window.scrollTo(0,0);
+  }else{
+    renderIndex();
+  }
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('load', route);
+</script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('groupName').textContent = window.__WS_DATA__.group;
+</script>
+</body>
+</html>
